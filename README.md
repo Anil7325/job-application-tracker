@@ -1,31 +1,40 @@
 # Job Application Tracker
 
-A small full-stack app for tracking companies, roles, and interview stages. Add an application, change its status, or filter the list by status.
+I wanted a simple way to keep track of the jobs I was applying for. I built this app to save companies and roles, update each application's status, and filter the list to see where things stand.
 
 ![Job Application Tracker showing a sample application marked Applied](docs/demo.webp)
 
+## How I built it
+
+I used **React and TypeScript** for the interface and **Node.js** for the API. When I click **Add application**, the form sends the company and role to the API. The server validates both fields, saves the application with a status of **Saved**, and returns the new entry so React can show it immediately.
+
+When I change an application’s status, React sends an update for that specific entry. The status filter runs in the browser using the list that’s already loaded.
+
+I chose a local JSON file to keep setup simple. Applications stay saved after a refresh, and the data file is ignored by Git so it stays out of the repository.
+
+## API endpoints
+
+| Request | What it does |
+| --- | --- |
+| `GET /api/applications` | Loads the application list |
+| `POST /api/applications` | Adds an application |
+| `PATCH /api/applications/:id` | Updates an application's status |
+
 ## Run locally
 
-Use Node.js 22 or newer. Install dependencies with `npm ci` if the lockfile is present, or `npm install` otherwise.
+Use **Node.js 22 or newer**. Open a terminal in the project folder and run:
 
-1. Run `npm run api` in one terminal.
-2. Run `npm run dev` in another terminal.
-3. Open the local URL printed by Vite.
+```bash
+npm ci
+npm run api
+```
 
-Run `npm run build` to type-check and package the frontend.
+Keep that terminal open. In a second terminal in the same folder, run:
 
-## How it works
+```bash
+npm run dev
+```
 
-- **React + TypeScript** renders the form and list. A status filter runs in the browser.
-- **Vite** forwards requests under `/api` to the local Node.js server.
-- **Node.js** validates requests and writes changes to `server/data/applications.json`. That file is ignored by Git, so your application history stays out of the repository.
+Open the URL that Vite prints. Add a sample application, change its status to **Applied**, and refresh to see that the change was saved.
 
-| Request | Purpose |
-|---|---|
-| `GET /api/applications` | List applications |
-| `POST /api/applications` | Create an application with a company and role |
-| `PATCH /api/applications/:id` | Change an application's status |
-
-To follow a feature end to end, start with the form's `add` function in `src/main.tsx`. It sends a POST request. The server validates the company and role, saves the entry, and returns it. React adds the returned entry to the list.
-
-This is a single-user local demo. It uses a JSON file and has no accounts. GitHub can host the source, while running the app requires the Node.js API.
+Run `npm run build` to type-check and build the frontend.
